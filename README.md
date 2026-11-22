@@ -7,8 +7,8 @@ Milestone 2 delivers the MySQL schema (five entities, primary and foreign keys, 
 ## Technology stack
 
 - **Frontend:** vanilla HTML5, CSS, JavaScript (hash-based SPA), Bootstrap 5
-- **Backend:** PHP 8.x, FlightPHP, MySQL via PDO, JWT authentication (JWT wired in a later milestone)
-- **External API:** [OpenWeather](https://openweathermap.org/api) for weather and camp recommendations
+- **Backend:** PHP 8.x, FlightPHP, MySQL via PDO, JWT authentication for protected API operations
+- **External API:** [OpenWeather](https://openweathermap.org/api) or Open-Meteo for weather and camp recommendations
 
 ## Folder structure
 
@@ -19,7 +19,7 @@ backend/
   sql/          MySQL schema and sample data dump
   lib/          vendored FlightPHP (used if Composer is unavailable)
   routes/       REST CRUD endpoints
-  services/     business logic and OpenWeather client
+  services/     business logic and weather providers
   middleware/   JWT, logging, errors (later)
   logs/         runtime logs (gitignored except .gitkeep)
 frontend/         static SPA
@@ -97,6 +97,13 @@ Entity classes: `UserDao`, `CategoryDao`, `ToolDao`, `ReviewDao`, `FavoriteDao`.
 
 Each entity supports Create (POST), Read (GET), Update (PUT and PATCH), and Delete (DELETE).
 
+Generate a random `jwt.secret` of at least 32 characters in the local config.
+Use `POST /auth/login` with the email and password of a local account, then paste the returned
+`token` into Swagger's **Authorize** dialog. Administrators can write across all five entities
+and read user and favorite records. Tools, categories, reviews and weather are readable without
+signing in. Missing or invalid tokens return 401 and accounts without admin access return 403.
+
+
 | Method | Path | Notes |
 | --- | --- | --- |
 | GET | `/users`, `/users/{id}` | List / one (no password hash) |
@@ -120,18 +127,19 @@ Each entity supports Create (POST), Read (GET), Update (PUT and PATCH), and Dele
 | PUT / PATCH | `/favorites/{id}` | |
 | DELETE | `/favorites/{id}` | |
 
-JSON status codes: **200**, **201** (create), **400**, **404**, **500**.
+JSON status codes: **200**, **201** (create), **400**, **401**, **403**, **404**, **500**.
 
-## OpenWeather (external API)
+## Weather (external API)
 
 On **Weather & camp recommendations** (`#/weather`), enter a city such as `Sarajevo,BA`.
 The frontend requests `GET /backend/weather?city=Sarajevo%2CBA`. The service fetches current conditions
-from OpenWeather and derives gear tips from temperature, wind and precipitation.
+from a live weather provider and derives gear tips from temperature, wind and precipitation.
 
-Enable PHP cURL and put your active OpenWeather key in `openweather.api_key` in
-`backend/config/config.php`. The key stays on the server. Give PHP write access to
-`backend/logs/` for the provider error log. Weather failures show an error on the weather page
-while the rest of the SPA remains available.
+Enable PHP cURL. The application uses Open-Meteo when the OpenWeather key is empty.
+To use OpenWeather, set `openweather.api_key` in `backend/config/config.php`. The
+key stays on the server. Weather errors are logged under `backend/logs/` and
+displayed on the Weather page.
+
 
 ## Setup
 
@@ -144,7 +152,7 @@ while the rest of the SPA remains available.
 
    Default WAMP values: user `root`, empty password, database `bushcraft_tools`.
 
-3. Import schema and sample data:
+3. Import schema and sample data for a new, empty database:
 
    ```bash
    "C:\wamp64\bin\mysql\mysql9.1.0\bin\mysql.exe" -u root < backend\sql\bushcraft_tools.sql
@@ -154,14 +162,15 @@ while the rest of the SPA remains available.
 
 ## Run with Wampserver
 
-When the project is in Wampserver's document root (`C:\wamp64\www`), start Wampserver and open:
+Place the checkout in a directory under Wampserver's document root. For a directory named
+`bushcraft-tools-m3`, start Wampserver and open:
 
-- Frontend: `http://localhost/frontend/`
-- API health check: `http://localhost/backend/`
-- Tools API: `http://localhost/backend/tools`
-- Swagger UI: `http://localhost/backend/swagger/`
+- Frontend: `http://localhost/bushcraft-tools-m3/frontend/`
+- API health check: `http://localhost/bushcraft-tools-m3/backend/`
+- Tools API: `http://localhost/bushcraft-tools-m3/backend/tools`
+- Swagger UI: `http://localhost/bushcraft-tools-m3/backend/swagger/`
 
-The Wampserver root page at `http://localhost/` is left untouched. Apache rewrites API paths through `backend/.htaccess`; the API starts from `backend/api-entry.php`. Import `backend/sql/bushcraft_tools.sql` once and make sure `backend/config/config.php` contains the same local MySQL credentials. Never commit that local config file.
+The Wampserver root page at `http://localhost/` is left untouched. Apache rewrites API paths through `backend/.htaccess`; the API starts from `backend/api-entry.php`. Import `backend/sql/bushcraft_tools.sql` only on a fresh database and make sure `backend/config/config.php` contains the same local MySQL credentials. Never commit that local config file.
 
 ## Run locally
 
@@ -175,8 +184,7 @@ php -S localhost:8080 serve.php
 - Swagger UI: [localhost:8080/backend/swagger/](http://localhost:8080/backend/swagger/)
 - Example API call: `curl http://localhost:8080/backend/tools?category_id=1`
 
-This milestone is for local development. JWT authentication, protected routes with
-401/403 responses, and role-based UI are scheduled for Milestone 4.
+This milestone is for local development. The account UI and session management are part of Milestone 4.
 
 ## Milestone 1 deliverables
 
@@ -202,4 +210,5 @@ This milestone is for local development. JWT authentication, protected routes wi
 - FlightPHP exposes list, create, get by ID, replace, patch and delete routes for users,
   categories, tools, reviews and favorites.
 - [OpenAPI specification](backend/openapi.json) and the Swagger UI paths above.
-- OpenWeather endpoint and connected weather view with current conditions and camp tips.
+- Weather endpoint and connected view with current conditions and camp tips.
+- Protected CRUD with administrator access and documented JWT sign-in.

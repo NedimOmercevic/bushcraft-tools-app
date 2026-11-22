@@ -58,3 +58,10 @@
 2. The first router set Flight's `flight.base_url` setting for matching API routes. Checking
    Flight's request class showed that the prefix is stripped based on `SCRIPT_NAME`. The
    local router now sets that value to the backend entry point before starting Flight.
+
+### Milestone 3 review follow-up
+
+- Codex added API authorization for the rubric's 401 and 403 cases and documented
+  JWT sign-in in Swagger.
+- Codex added keyless weather as a local demo option. A configured OpenWeather
+  key stays in the ignored environment config.

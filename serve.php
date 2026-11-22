@@ -24,7 +24,9 @@ if ($path === '/' || $path === '/frontend' || $path === '/frontend/') {
 }
 
 $file = realpath(__DIR__ . rawurldecode($path));
-if ($file !== false && is_file($file) && str_starts_with($file, __DIR__ . '/frontend/')) {
+$frontend = realpath(__DIR__ . '/frontend');
+if ($file !== false && $frontend !== false && is_file($file)
+    && str_starts_with($file, $frontend . DIRECTORY_SEPARATOR)) {
     return false;
 }
 

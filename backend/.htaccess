@@ -1,8 +1,9 @@
 RewriteEngine On
 
-DirectoryIndex api-entry.php
+CGIPassAuth On
+DirectoryIndex api-entry.php index.html
 
-RewriteRule ^(?:config|dao|lib|logs|routes|services|sql|vendor)(?:/|$) - [R=404,L,NC]
+RewriteRule ^(?:config|dao|lib|logs|middleware|routes|services|sql|vendor)(?:/|$) - [R=404,L,NC]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

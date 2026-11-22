@@ -69,6 +69,7 @@ function bindWeatherForm() {
   const condition = result.querySelector("#weather-condition");
   const details = result.querySelector("#weather-details");
   const tips = result.querySelector("#weather-tips");
+  const source = result.querySelector("#weather-source");
   const button = form.querySelector("button");
 
   form.addEventListener("submit", async (event) => {
@@ -83,6 +84,8 @@ function bindWeatherForm() {
       temperature.textContent = `${weather.temperature_c} °C`;
       condition.textContent = weather.condition;
       details.textContent = `Wind ${weather.wind_kmh} km/h · Precipitation ${weather.precipitation_mm_1h} mm in the last hour`;
+      source.textContent = weather.source;
+      source.href = weather.source === "Open-Meteo" ? "https://open-meteo.com/" : "https://openweathermap.org/";
       tips.replaceChildren(...weather.tips.map((tip) => {
         const item = document.createElement("li");
         item.textContent = tip;

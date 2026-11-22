@@ -3,7 +3,7 @@
   "info": {
     "title": "Bushcraft Tools API",
     "version": "3.0.0",
-    "description": "Milestone 3 CRUD and weather API for local development. JWT authentication and role authorization are scheduled for Milestone 4."
+    "description": "Milestone 3 CRUD and camp weather API. Writes and access to user and favorite records require an administrator bearer token."
   },
   "servers": [
     {
@@ -53,6 +53,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -63,7 +65,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "post": {
         "operationId": "createUser",
@@ -92,6 +95,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -112,7 +117,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       }
     },
     "/users/{id}": {
@@ -155,6 +161,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": {
             "description": "Record not found",
             "content": {
@@ -175,7 +183,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "delete": {
         "operationId": "deleteUser",
@@ -204,6 +213,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": {
             "description": "Record not found",
             "content": {
@@ -224,7 +235,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "put": {
         "operationId": "updateUser",
@@ -253,8 +265,10 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": {
+            "description": "Record not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -263,8 +277,8 @@
               }
             }
           },
-          "404": {
-            "description": "Record not found",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -283,7 +297,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "patch": {
         "operationId": "patchUser",
@@ -312,8 +327,10 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": {
+            "description": "Record not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -322,8 +339,8 @@
               }
             }
           },
-          "404": {
-            "description": "Record not found",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -342,7 +359,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       }
     },
     "/categories": {
@@ -405,6 +423,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -425,7 +445,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       }
     },
     "/categories/{id}": {
@@ -517,6 +538,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": {
             "description": "Record not found",
             "content": {
@@ -537,7 +560,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "put": {
         "operationId": "updateCategory",
@@ -566,8 +590,10 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": {
+            "description": "Record not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -576,8 +602,8 @@
               }
             }
           },
-          "404": {
-            "description": "Record not found",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -596,7 +622,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "patch": {
         "operationId": "patchCategory",
@@ -625,8 +652,10 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": {
+            "description": "Record not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -635,8 +664,8 @@
               }
             }
           },
-          "404": {
-            "description": "Record not found",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -655,7 +684,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       }
     },
     "/tools": {
@@ -679,8 +709,8 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "400": {
+            "description": "Invalid request or database constraint violation",
             "content": {
               "application/json": {
                 "schema": {
@@ -689,8 +719,8 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid request or database constraint violation",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -741,6 +771,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -761,7 +793,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       }
     },
     "/tools/{id}": {
@@ -853,6 +886,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": {
             "description": "Record not found",
             "content": {
@@ -873,7 +908,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "put": {
         "operationId": "updateTool",
@@ -902,8 +938,10 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": {
+            "description": "Record not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -912,8 +950,8 @@
               }
             }
           },
-          "404": {
-            "description": "Record not found",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -932,7 +970,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "patch": {
         "operationId": "patchTool",
@@ -961,8 +1000,10 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": {
+            "description": "Record not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -971,8 +1012,8 @@
               }
             }
           },
-          "404": {
-            "description": "Record not found",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -991,7 +1032,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       }
     },
     "/reviews": {
@@ -1015,8 +1057,8 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "400": {
+            "description": "Invalid request or database constraint violation",
             "content": {
               "application/json": {
                 "schema": {
@@ -1025,8 +1067,8 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid request or database constraint violation",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1088,6 +1130,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -1108,7 +1152,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       }
     },
     "/reviews/{id}": {
@@ -1200,6 +1245,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": {
             "description": "Record not found",
             "content": {
@@ -1220,7 +1267,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "put": {
         "operationId": "updateReview",
@@ -1249,8 +1297,10 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": {
+            "description": "Record not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -1259,8 +1309,8 @@
               }
             }
           },
-          "404": {
-            "description": "Record not found",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1279,7 +1329,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "patch": {
         "operationId": "patchReview",
@@ -1308,8 +1359,10 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": {
+            "description": "Record not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -1318,8 +1371,8 @@
               }
             }
           },
-          "404": {
-            "description": "Record not found",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1338,7 +1391,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       }
     },
     "/favorites": {
@@ -1362,8 +1416,8 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "400": {
+            "description": "Invalid request or database constraint violation",
             "content": {
               "application/json": {
                 "schema": {
@@ -1372,8 +1426,10 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid request or database constraint violation",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1395,7 +1451,8 @@
               "maximum": 4294967295
             }
           }
-        ]
+        ],
+        "security": [{ "bearerAuth": [] }]
       },
       "post": {
         "operationId": "createFavorite",
@@ -1424,6 +1481,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -1444,7 +1503,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       }
     },
     "/favorites/{id}": {
@@ -1487,6 +1547,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": {
             "description": "Record not found",
             "content": {
@@ -1507,7 +1569,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "delete": {
         "operationId": "deleteFavorite",
@@ -1536,6 +1599,8 @@
               }
             }
           },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
           "404": {
             "description": "Record not found",
             "content": {
@@ -1556,7 +1621,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "put": {
         "operationId": "updateFavorite",
@@ -1585,8 +1651,10 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": {
+            "description": "Record not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -1595,8 +1663,8 @@
               }
             }
           },
-          "404": {
-            "description": "Record not found",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1615,7 +1683,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       },
       "patch": {
         "operationId": "patchFavorite",
@@ -1644,8 +1713,10 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": {
+            "description": "Record not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -1654,8 +1725,8 @@
               }
             }
           },
-          "404": {
-            "description": "Record not found",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1674,7 +1745,8 @@
               }
             }
           }
-        }
+        },
+        "security": [{ "bearerAuth": [] }]
       }
     },
     "/weather": {
@@ -1771,9 +1843,115 @@
           }
         ]
       }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "login",
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Sign in and issue a JWT",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed JWT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "token"
+                  ],
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid login input.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid email or password.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
+    "responses": {
+      "Unauthorized": {
+        "description": "Sign in with a valid account and supply its bearer token.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Administrator access is required.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "schemas": {
       "Error": {
         "type": "object",
@@ -1855,6 +2033,13 @@
               "type": "string",
               "maxLength": 300
             }
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "OpenWeather",
+              "Open-Meteo"
+            ]
           }
         },
         "required": [
@@ -1863,7 +2048,8 @@
           "wind_kmh",
           "precipitation_mm_1h",
           "condition",
-          "tips"
+          "tips",
+          "source"
         ]
       },
       "User": {
@@ -2526,6 +2712,13 @@
         },
         "additionalProperties": false,
         "minProperties": 1
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
       }
     }
   }
