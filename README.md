@@ -119,6 +119,16 @@ Sign-in returns an HS256 JWT. Send it in the `Authorization: Bearer <token>` hea
 
 Weather uses Open-Meteo when the OpenWeather key is unset. To use OpenWeather, set `openweather.api_key` in the local config. Try `Sarajevo,BA` on the Weather page.
 
+## Run locally
+
+After setting up MySQL and `backend/config/config.php`, run this from the repository root:
+
+```bash
+php -S localhost:8080 serve.php
+```
+
+Open `http://localhost:8080/frontend/`. The API is available at `http://localhost:8080/backend/`, with Swagger UI at `http://localhost:8080/backend/swagger/`.
+
 ### Editorial sources
 
 - [Gransfors Bruk forest axes](https://www.gransforsbruk.com/en/c/shop/forest-axes)

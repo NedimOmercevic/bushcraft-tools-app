@@ -240,7 +240,10 @@ function weather(view) {
       view.querySelector("#weather-temperature").textContent = `${report.temperature_c} \u00b0C`;
       view.querySelector("#weather-condition").textContent = report.condition;
       view.querySelector("#weather-details").textContent =
-        `Wind ${report.wind_kmh} km/h / Precipitation ${report.precipitation_mm_1h} mm in the preceding hour / Data: ${report.source}`;
+        `Wind ${report.wind_kmh} km/h / Precipitation ${report.precipitation_mm_1h} mm in the preceding hour`;
+      const source = view.querySelector("#weather-source");
+      source.textContent = report.source;
+      source.href = report.source === "Open-Meteo" ? "https://open-meteo.com/" : "https://openweathermap.org/";
       view.querySelector("#weather-tips").replaceChildren(...report.tips.map((tip) => element("li", tip)));
       result.hidden = false;
     } finally {
