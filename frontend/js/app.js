@@ -65,6 +65,38 @@ function bindForm(view, form, action) {
     action(Object.fromEntries(new FormData(form)))));
 }
 
+async function dashboard(view) {
+  const box = view.querySelector("#dash-personal");
+  if (!user) {
+    box.append(element("p", "Sign in to save gear, write reviews, and see your own kit."));
+    return;
+  }
+  const [tools, reviews, favorites] = await Promise.all([
+    api("tools"),
+    api(`reviews?user_id=${encodeURIComponent(user.id)}`),
+    api("favorites"),
+  ]);
+  box.append(element("h2", `Welcome back, ${user.display_name}`));
+  const row = element("div", "", "row g-3");
+  for (const [label, value] of [
+    ["Tools in the guide", tools.length],
+    ["Your reviews", reviews.length],
+    ["Saved gear", favorites.length],
+  ]) {
+    const column = element("div", "", "col-md-4");
+    const card = element("article", "", "paper-panel p-3 h-100");
+    card.append(element("p", label, "mb-1"), element("p", String(value), "h3 mb-0"));
+    column.append(card);
+    row.append(column);
+  }
+  box.append(row);
+  if (user.role === "admin") {
+    const link = element("a", "Open the admin panel", "btn btn-ember mt-3");
+    link.href = "#/admin";
+    box.append(link);
+  }
+}
+
 async function catalog(view) {
   const [tools, categories] = await Promise.all([api("tools"), api("categories")]);
   const search = view.querySelector("#gear-search");
@@ -231,7 +263,7 @@ async function navigate() {
     return;
   }
   if (route === "admin" && user.role !== "admin") {
-    window.location.hash = "#/catalog";
+    status(view, "You do not have permission to open the admin panel.", true);
     return;
   }
   try {
@@ -239,7 +271,7 @@ async function navigate() {
     if (!response.ok) throw new Error("Could not load this view.");
     view.innerHTML = await response.text();
     view.prepend(notice);
-    const bind = { catalog, details, login, profile, weather };
+    const bind = { dashboard, catalog, details, login, profile, weather };
     if (route === "admin") await bindAdmin(view, { element, run, bindForm, status });
     else await bind[route]?.(view, id);
   } catch (error) {

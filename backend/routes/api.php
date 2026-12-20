@@ -56,7 +56,9 @@ function crud(string $path, string $service): void
             Auth::requireAdmin();
         } elseif ($path === 'favorites') {
             [$user] = Auth::requireUser();
-            $query['user_id'] = $user['id'];
+            if ($user['role'] !== 'admin') {
+                $query['user_id'] = $user['id'];
+            }
         }
         return (new $service())->list($query);
     }));
@@ -64,7 +66,9 @@ function crud(string $path, string $service): void
         $data = requestBody();
         if ($path === 'favorites' || $path === 'reviews') {
             [$user] = Auth::requireUser();
-            $data['user_id'] = $user['id'];
+            if ($user['role'] !== 'admin') {
+                $data['user_id'] = $user['id'];
+            }
         } else {
             Auth::requireAdmin();
         }
@@ -82,10 +86,15 @@ function crud(string $path, string $service): void
             if ($path === 'favorites' || $path === 'reviews') {
                 [$user] = Auth::requireUser();
                 $record = $handler->find($id);
-                if ($path === 'favorites' || $method !== 'GET') {
-                    requireOwner($user, $record, $path === 'reviews' && $method === 'DELETE');
+                $restricted = $path === 'favorites' || $method !== 'GET';
+                if ($restricted && $user['role'] === 'admin') {
+                    if (!$record) {
+                        throw new HttpError('Record not found.', 404);
+                    }
+                } elseif ($restricted) {
+                    requireOwner($user, $record);
                 }
-                if ($record && ($method === 'PUT' || $method === 'PATCH')) {
+                if ($record && $user['role'] !== 'admin' && ($method === 'PUT' || $method === 'PATCH')) {
                     $data['user_id'] = $record['user_id'];
                     $data['tool_id'] = $record['tool_id'];
                 }

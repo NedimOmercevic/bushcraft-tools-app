@@ -115,7 +115,7 @@ The first migration adds revocable sessions. The second updates the original des
 | Member | Update your profile, manage saved gear and write, edit or delete your own reviews. |
 | Administrator | Manage tools, categories and accounts and remove reviews. |
 
-Sign-in returns an HS256 JWT. Send it in the `Authorization: Bearer <token>` header. The SPA holds it in session storage. Logout revokes the current session. Request status and timing go to `backend/logs/access.log` and failures go to `backend/logs/error.log`.
+Sign-in returns an HS256 JWT. Send it in the `Authorization: Bearer <token>` header. The SPA holds it in session storage. Logout revokes the current session. Request status and timing go to `backend/logs/info.log` and failures go to `backend/logs/error.log`.
 
 Weather uses Open-Meteo when the OpenWeather key is unset. To use OpenWeather, set `openweather.api_key` in the local config. Try `Sarajevo,BA` on the Weather page.
 

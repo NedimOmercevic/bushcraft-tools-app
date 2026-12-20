@@ -17,13 +17,20 @@ final class RequestLog
                 'status' => http_response_code(),
                 'duration_ms' => round((microtime(true) - $started) * 1000, 1),
             ];
-            self::append('access.log', $entry);
+            self::append('info.log', $entry);
         });
     }
 
     public static function error(\Throwable $exception): void
     {
-        self::append('error.log', ['time' => gmdate(DATE_ATOM), 'type' => get_class($exception), 'code' => $exception->getCode()]);
+        self::append('error.log', [
+            'time' => gmdate(DATE_ATOM),
+            'type' => $exception::class,
+            'code' => $exception->getCode(),
+            'message' => $exception->getMessage(),
+            'file' => $exception->getFile(),
+            'line' => $exception->getLine(),
+        ]);
     }
 
     private static function append(string $file, array $entry): void

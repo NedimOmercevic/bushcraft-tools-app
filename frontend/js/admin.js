@@ -19,6 +19,10 @@ const schemas = {
     { name: "role", label: "Role", required: true },
     { name: "password", label: "Password", type: "password", minLength: 8, maxLength: 72, autocomplete: "new-password" },
   ],
+  favorites: [
+    { name: "user_id", label: "Account", required: true },
+    { name: "tool_id", label: "Tool", required: true },
+  ],
 };
 
 export async function bindAdmin(view, { element, run, bindForm, status }) {
@@ -27,18 +31,22 @@ export async function bindAdmin(view, { element, run, bindForm, status }) {
   const editor = view.querySelector("#admin-editor");
   let request = 0;
 
-  function edit(path, record, categories) {
+  function edit(path, record, lookups) {
     editor.replaceChildren(element("h2", record ? "Edit record" : "Add record"));
     const form = element("form");
     for (const { name, label, type, ...attributes } of schemas[path]) {
       const wrapper = element("label", label);
       let input;
-      if (name === "category_id" || name === "role") {
+      if (name === "category_id" || name === "role" || name === "user_id" || name === "tool_id") {
         input = element("select", "", "form-select");
         const options = name === "category_id"
-          ? categories.map((category) => [category.id, category.name])
-          : [["user", "User"], ["admin", "Administrator"]];
-        if (name === "category_id") input.add(new Option("Choose a category", ""));
+          ? lookups.categories.map((category) => [category.id, category.name])
+          : name === "user_id"
+            ? lookups.users.map((account) => [account.id, account.email])
+            : name === "tool_id"
+              ? lookups.tools.map((tool) => [tool.id, tool.name])
+              : [["user", "User"], ["admin", "Administrator"]];
+        if (name !== "role") input.add(new Option("Choose", ""));
         for (const [value, text] of options) input.add(new Option(text, value));
       } else {
         input = element(type === "textarea" ? "textarea" : "input", "", "form-control");
@@ -66,11 +74,16 @@ export async function bindAdmin(view, { element, run, bindForm, status }) {
     const path = resource.value;
     records.replaceChildren(element("p", "Loading records..."));
     editor.replaceChildren();
-    const [entries, categories] = await Promise.all([api(path), path === "tools" ? api("categories") : []]);
+    const lookups = {
+      categories: path === "tools" ? await api("categories") : [],
+      users: path === "favorites" ? await api("users") : [],
+      tools: path === "favorites" ? await api("tools") : [],
+    };
+    const entries = await api(path);
     if (current !== request) return;
     records.replaceChildren();
     if (path === "reviews") editor.append(element("h2", "Review moderation"), element("p", "Remove reviews from the catalog."));
-    else edit(path, null, categories);
+    else edit(path, null, lookups);
     for (const record of entries) {
       const row = element("div", "", "record-row");
       const actions = element("div", "", "record-actions");
@@ -79,7 +92,7 @@ export async function bindAdmin(view, { element, run, bindForm, status }) {
       if (path === "reviews" && record.comment) summary.append(element("p", record.comment, "mb-0"));
       if (schemas[path]) {
         const button = element("button", "Edit", "btn btn-sm btn-outline-success");
-        button.addEventListener("click", () => edit(path, record, categories));
+        button.addEventListener("click", () => edit(path, record, lookups));
         actions.append(button);
       }
       const remove = element("button", "Delete", "btn btn-sm btn-outline-danger");
