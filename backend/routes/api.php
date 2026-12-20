@@ -79,11 +79,13 @@ function crud(string $path, string $service): void
             }
             $data = requestBody();
             $handler = new $service();
-            if ($path === 'favorites' || ($path === 'reviews' && $method !== 'GET')) {
+            if ($path === 'favorites' || $path === 'reviews') {
                 [$user] = Auth::requireUser();
                 $record = $handler->find($id);
-                requireOwner($user, $record, $path === 'reviews' && $method === 'DELETE');
-                if ($method === 'PUT' || $method === 'PATCH') {
+                if ($path === 'favorites' || $method !== 'GET') {
+                    requireOwner($user, $record, $path === 'reviews' && $method === 'DELETE');
+                }
+                if ($record && ($method === 'PUT' || $method === 'PATCH')) {
                     $data['user_id'] = $record['user_id'];
                     $data['tool_id'] = $record['tool_id'];
                 }
