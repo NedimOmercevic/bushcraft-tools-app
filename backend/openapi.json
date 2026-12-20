@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Bushcraft Tools API",
-    "version": "3.0.0",
-    "description": "Milestone 3 CRUD and weather API for local development. JWT authentication and role authorization are scheduled for Milestone 4."
+    "version": "4.0.0",
+    "description": "Bushcraft Tools catalog, account sessions, administration and camp weather."
   },
   "servers": [
     {
@@ -53,6 +53,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -63,7 +83,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       },
       "post": {
         "operationId": "createUser",
@@ -92,6 +118,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -112,7 +158,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       }
     },
     "/users/{id}": {
@@ -155,6 +207,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Record not found",
             "content": {
@@ -175,7 +247,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       },
       "delete": {
         "operationId": "deleteUser",
@@ -204,6 +282,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Record not found",
             "content": {
@@ -224,7 +322,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       },
       "put": {
         "operationId": "updateUser",
@@ -253,8 +357,18 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -265,6 +379,16 @@
           },
           "404": {
             "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -283,7 +407,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       },
       "patch": {
         "operationId": "patchUser",
@@ -312,8 +442,18 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -324,6 +464,16 @@
           },
           "404": {
             "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -342,7 +492,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       }
     },
     "/categories": {
@@ -405,6 +561,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -425,7 +601,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       }
     },
     "/categories/{id}": {
@@ -517,6 +699,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Record not found",
             "content": {
@@ -537,7 +739,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       },
       "put": {
         "operationId": "updateCategory",
@@ -566,8 +774,18 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -578,6 +796,16 @@
           },
           "404": {
             "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -596,7 +824,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       },
       "patch": {
         "operationId": "patchCategory",
@@ -625,8 +859,18 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -637,6 +881,16 @@
           },
           "404": {
             "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -655,7 +909,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       }
     },
     "/tools": {
@@ -679,8 +939,8 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "400": {
+            "description": "Invalid request or database constraint violation",
             "content": {
               "application/json": {
                 "schema": {
@@ -689,8 +949,8 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid request or database constraint violation",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -741,6 +1001,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -761,7 +1041,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       }
     },
     "/tools/{id}": {
@@ -853,6 +1139,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Record not found",
             "content": {
@@ -873,7 +1179,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       },
       "put": {
         "operationId": "updateTool",
@@ -902,8 +1214,18 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -914,6 +1236,16 @@
           },
           "404": {
             "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -932,7 +1264,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       },
       "patch": {
         "operationId": "patchTool",
@@ -961,8 +1299,18 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -973,6 +1321,16 @@
           },
           "404": {
             "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -991,7 +1349,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Administrator access only."
       }
     },
     "/reviews": {
@@ -1015,8 +1379,8 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "400": {
+            "description": "Invalid request or database constraint violation",
             "content": {
               "application/json": {
                 "schema": {
@@ -1025,8 +1389,8 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid request or database constraint violation",
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1088,6 +1452,16 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -1108,7 +1482,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Scoped to the signed-in account."
       }
     },
     "/reviews/{id}": {
@@ -1200,6 +1580,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Record not found",
             "content": {
@@ -1220,7 +1620,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Available to the author or an administrator."
       },
       "put": {
         "operationId": "updateReview",
@@ -1249,8 +1655,18 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1261,6 +1677,16 @@
           },
           "404": {
             "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1279,7 +1705,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Scoped to the signed-in account."
       },
       "patch": {
         "operationId": "patchReview",
@@ -1308,8 +1740,18 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1320,6 +1762,16 @@
           },
           "404": {
             "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1338,7 +1790,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Scoped to the signed-in account."
       }
     },
     "/favorites": {
@@ -1362,16 +1820,6 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "400": {
             "description": "Invalid request or database constraint violation",
             "content": {
@@ -1381,21 +1829,35 @@
                 }
               }
             }
-          }
-        },
-        "parameters": [
-          {
-            "name": "user_id",
-            "in": "query",
-            "required": false,
-            "description": "Filter by user id",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 4294967295
+          },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
             }
           }
-        ]
+        },
+        "parameters": [],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Scoped to the signed-in account."
       },
       "post": {
         "operationId": "createFavorite",
@@ -1424,6 +1886,16 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -1444,7 +1916,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Scoped to the signed-in account."
       }
     },
     "/favorites/{id}": {
@@ -1487,6 +1965,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Record not found",
             "content": {
@@ -1507,7 +2005,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Scoped to the signed-in account."
       },
       "delete": {
         "operationId": "deleteFavorite",
@@ -1536,6 +2040,26 @@
               }
             }
           },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Record not found",
             "content": {
@@ -1556,7 +2080,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Scoped to the signed-in account."
       },
       "put": {
         "operationId": "updateFavorite",
@@ -1585,8 +2115,18 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1597,6 +2137,16 @@
           },
           "404": {
             "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1615,7 +2165,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Scoped to the signed-in account."
       },
       "patch": {
         "operationId": "patchFavorite",
@@ -1644,8 +2200,18 @@
               }
             }
           },
-          "500": {
-            "description": "Unexpected server error",
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1656,6 +2222,16 @@
           },
           "404": {
             "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1674,7 +2250,13 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Scoped to the signed-in account."
       }
     },
     "/weather": {
@@ -1771,6 +2353,296 @@
           }
         ]
       }
+    },
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Register a member account",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true
+                  },
+                  "display_name": {
+                    "type": "string",
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "email",
+                  "password",
+                  "display_name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or duplicate account data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Sign in and issue a JWT",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "token",
+                    "user"
+                  ],
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    },
+                    "user": {
+                      "$ref": "#/components/schemas/User"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Incorrect credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Revoke the current JWT session",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "logged_out": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Read your profile",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Update your profile",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true
+                  },
+                  "display_name": {
+                    "type": "string",
+                    "maxLength": 100
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or duplicate profile data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Valid session required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only administrators can change roles.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1810,8 +2682,8 @@
           },
           "milestone": {
             "type": "integer",
-            "minimum": 3,
-            "maximum": 3
+            "minimum": 4,
+            "maximum": 4
           },
           "entities": {
             "type": "array",
@@ -1855,6 +2727,13 @@
               "type": "string",
               "maxLength": 300
             }
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "OpenWeather",
+              "Open-Meteo"
+            ]
           }
         },
         "required": [
@@ -1863,7 +2742,8 @@
           "wind_kmh",
           "precipitation_mm_1h",
           "condition",
-          "tips"
+          "tips",
+          "source"
         ]
       },
       "User": {
@@ -2336,6 +3216,10 @@
           "created_at": {
             "type": "string",
             "example": "2026-10-01 09:00:00"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Author display name included in lists filtered by tool."
           }
         },
         "required": [
@@ -2350,11 +3234,6 @@
       "ReviewCreate": {
         "type": "object",
         "properties": {
-          "user_id": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4294967295
-          },
           "tool_id": {
             "type": "integer",
             "minimum": 1,
@@ -2374,7 +3253,6 @@
         "additionalProperties": false,
         "minProperties": 1,
         "required": [
-          "user_id",
           "tool_id",
           "rating"
         ]
@@ -2382,16 +3260,6 @@
       "ReviewUpdate": {
         "type": "object",
         "properties": {
-          "user_id": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4294967295
-          },
-          "tool_id": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4294967295
-          },
           "rating": {
             "type": "integer",
             "minimum": 1,
@@ -2406,24 +3274,12 @@
         "additionalProperties": false,
         "minProperties": 1,
         "required": [
-          "user_id",
-          "tool_id",
           "rating"
         ]
       },
       "ReviewPatch": {
         "type": "object",
         "properties": {
-          "user_id": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4294967295
-          },
-          "tool_id": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4294967295
-          },
           "rating": {
             "type": "integer",
             "minimum": 1,
@@ -2471,11 +3327,6 @@
       "FavoriteCreate": {
         "type": "object",
         "properties": {
-          "user_id": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4294967295
-          },
           "tool_id": {
             "type": "integer",
             "minimum": 1,
@@ -2485,47 +3336,25 @@
         "additionalProperties": false,
         "minProperties": 1,
         "required": [
-          "user_id",
           "tool_id"
         ]
       },
       "FavoriteUpdate": {
         "type": "object",
-        "properties": {
-          "user_id": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4294967295
-          },
-          "tool_id": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4294967295
-          }
-        },
-        "additionalProperties": false,
-        "minProperties": 1,
-        "required": [
-          "user_id",
-          "tool_id"
-        ]
+        "properties": {},
+        "additionalProperties": false
       },
       "FavoritePatch": {
         "type": "object",
-        "properties": {
-          "user_id": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4294967295
-          },
-          "tool_id": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4294967295
-          }
-        },
-        "additionalProperties": false,
-        "minProperties": 1
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
       }
     }
   }

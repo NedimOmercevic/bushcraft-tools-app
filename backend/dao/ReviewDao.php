@@ -13,7 +13,7 @@ class ReviewDao extends BaseDao
     public function getByToolId(int $toolId): array
     {
         $stmt = $this->connection->prepare(
-            'SELECT * FROM `reviews` WHERE `tool_id` = :tool_id ORDER BY `created_at` DESC'
+            'SELECT r.*, u.display_name FROM reviews r JOIN users u ON u.id = r.user_id WHERE r.tool_id = :tool_id ORDER BY r.created_at DESC'
         );
         $stmt->execute([':tool_id' => $toolId]);
 

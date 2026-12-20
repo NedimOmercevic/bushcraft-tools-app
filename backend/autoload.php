@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 spl_autoload_register(static function (string $class): void {
     $parts = explode('\\', $class);
-    if (count($parts) !== 3 || $parts[0] !== 'App' || !in_array($parts[1], ['Dao', 'Services'], true)) {
+    if (count($parts) !== 3 || $parts[0] !== 'App' || !in_array($parts[1], ['Dao', 'Services', 'Middleware'], true)) {
         return;
     }
 

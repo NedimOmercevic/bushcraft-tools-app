@@ -1,0 +1,5 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule "(^|/)\." - [R=404,L]
+RewriteRule ^(?:docs)(?:/|$) - [R=404,L,NC]
+Require local
