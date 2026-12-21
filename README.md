@@ -7,7 +7,7 @@ Milestone 2 delivers the MySQL schema (five entities, primary and foreign keys, 
 ## Technology stack
 
 - **Frontend:** vanilla HTML5, CSS, JavaScript (hash-based SPA), Bootstrap 5
-- **Backend:** PHP 8.x, FlightPHP, MySQL via PDO, JWT authentication (JWT wired in a later milestone)
+- **Backend:** PHP 8.x, FlightPHP, MySQL via PDO, JWT bearer authentication
 - **External API:** [OpenWeather](https://openweathermap.org/api) for weather and camp recommendations
 
 ## Folder structure
@@ -20,7 +20,7 @@ backend/
   lib/          vendored FlightPHP (used if Composer is unavailable)
   routes/       REST CRUD endpoints
   services/     business logic and OpenWeather client
-  middleware/   JWT, logging, errors (later)
+  middleware/   JWT, access checks, logging and errors
   logs/         runtime logs (gitignored except .gitkeep)
 frontend/         static SPA
   css/          theme
@@ -34,21 +34,24 @@ docs/             AI log and ERD
 
 | Route | View | Purpose |
 | --- | --- | --- |
-| `#/login` | Login / Register | JWT account forms (static) |
+| `#/login` | Login / Register | Sign in and register |
 | `#/dashboard` | Home | App overview |
 | `#/catalog` | Tools catalog | Entity list (axes, knives, firesteels, …) |
-| `#/details` | Tool details / review | Entity detail + review form |
+| `#/details/{id}` | Tool details / review | Entity detail + review form |
 | `#/profile` | Profile | Name, email, role, change password |
 | `#/weather` | Weather & camp tips | Current conditions and camp tips |
+| `#/admin` | Administration | Admin tools, categories, accounts and reviews |
 
 Navigation never reloads `index.html`; `frontend/js/app.js` fetches the matching view into `#view-root`.
 
 ## Roles
 
 - **user** — register, log in, browse tools, write reviews, save favorites, view own profile
-- **admin** — manage categories and tools
+- **admin** — manage tools, categories and accounts, and moderate reviews
 
-## Database (5 entities)
+## Database
+
+Milestone 4 adds the auth_sessions table for JWT expiry and revocation.
 
 See `docs/erd.png`, `docs/erd.dbml`, and the importable dump `backend/sql/bushcraft_tools.sql`.
 
@@ -93,90 +96,49 @@ Entity classes: `UserDao`, `CategoryDao`, `ToolDao`, `ReviewDao`, `FavoriteDao`.
 
 `UserDao` hashes `password` with `password_hash()` and never returns `password_hash` in JSON.
 
-## REST CRUD
+## Milestone 4 on Wampserver
 
-Each entity supports Create (POST), Read (GET), Update (PUT and PATCH), and Delete (DELETE).
+Open [Bushcraft Tools](http://localhost/bushcraft-tools-m4/frontend/) with Apache and MySQL running in Wampserver. The junction at `C:/wamp64/www/bushcraft-tools-m4` serves the Git checkout. The [tools endpoint](http://localhost/bushcraft-tools-m4/backend/tools) and [Swagger UI](http://localhost/bushcraft-tools-m4/backend/swagger/) use the same installation.
 
-| Method | Path | Notes |
-| --- | --- | --- |
-| GET | `/users`, `/users/{id}` | List / one (no password hash) |
-| POST | `/users` | Body: `email`, `password`, `display_name`, optional `role` |
-| PUT / PATCH | `/users/{id}` | PUT expects full resource; PATCH is partial |
-| DELETE | `/users/{id}` | |
-| GET | `/categories`, `/categories/{id}` | |
-| POST | `/categories` | `name`, `slug` |
-| PUT / PATCH | `/categories/{id}` | |
-| DELETE | `/categories/{id}` | Blocked if tools still reference the category (FK RESTRICT) |
-| GET | `/tools`, `/tools/{id}` | Optional `?category_id=` |
-| POST | `/tools` | `category_id`, `name`, `price`, optional `brand`, `description`, `stock` |
-| PUT / PATCH | `/tools/{id}` | |
-| DELETE | `/tools/{id}` | |
-| GET | `/reviews`, `/reviews/{id}` | Optional `?tool_id=` or `?user_id=` |
-| POST | `/reviews` | `user_id`, `tool_id`, `rating` (1–5), optional `comment` |
-| PUT / PATCH | `/reviews/{id}` | |
-| DELETE | `/reviews/{id}` | |
-| GET | `/favorites`, `/favorites/{id}` | Optional `?user_id=` |
-| POST | `/favorites` | `user_id`, `tool_id` |
-| PUT / PATCH | `/favorites/{id}` | |
-| DELETE | `/favorites/{id}` | |
+For a new checkout, copy `backend/config/config.example.php` to `backend/config/config.php`, enter the local credentials for `bushcraft_tools` on port `3306`, and set a random JWT secret of at least 32 bytes. Connect a MySQL client to the existing database and apply these migrations from the repository root:
 
-JSON status codes: **200**, **201** (create), **400**, **404**, **500**.
+```text
+source backend/sql/milestone-4.sql
+source backend/sql/catalog-editorial.sql
+```
 
-## OpenWeather (external API)
+The first migration adds revocable sessions. The second updates the original descriptions where they still match the seed values and corrects two brands. Reserve the base SQL dump for a fresh installation because it recreates the sample tables.
 
-On **Weather & camp recommendations** (`#/weather`), enter a city such as `Sarajevo,BA`.
-The frontend requests `GET /backend/weather?city=Sarajevo%2CBA`. The service fetches current conditions
-from OpenWeather and derives gear tips from temperature, wind and precipitation.
+| Access | Operations |
+| --- | --- |
+| Public | Read tools, categories, reviews and weather. Register and sign in. |
+| Member | Update your profile, manage saved gear and write, edit or delete your own reviews. |
+| Administrator | Manage tools, categories and accounts and remove reviews. |
 
-Enable PHP cURL and put your active OpenWeather key in `openweather.api_key` in
-`backend/config/config.php`. The key stays on the server. Give PHP write access to
-`backend/logs/` for the provider error log. Weather failures show an error on the weather page
-while the rest of the SPA remains available.
+Sign-in returns an HS256 JWT. Send it in the `Authorization: Bearer <token>` header. The SPA holds it in session storage. Logout revokes the current session. Request status and timing go to `backend/logs/info.log` and failures go to `backend/logs/error.log`.
 
-## Setup
-
-1. Start MySQL (WAMP: start `wampmysqld64`).
-2. Copy config and set credentials:
-
-   ```bash
-   copy backend\config\config.example.php backend\config\config.php
-   ```
-
-   Default WAMP values: user `root`, empty password, database `bushcraft_tools`.
-
-3. Import schema and sample data:
-
-   ```bash
-   "C:\wamp64\bin\mysql\mysql9.1.0\bin\mysql.exe" -u root < backend\sql\bushcraft_tools.sql
-   ```
-
-4. Optional: `composer install` in `backend/` (FlightPHP is also vendored under `backend/lib/flightphp/`).
-
-## Run with Wampserver
-
-When the project is in Wampserver's document root (`C:\wamp64\www`), start Wampserver and open:
-
-- Frontend: `http://localhost/frontend/`
-- API health check: `http://localhost/backend/`
-- Tools API: `http://localhost/backend/tools`
-- Swagger UI: `http://localhost/backend/swagger/`
-
-The Wampserver root page at `http://localhost/` is left untouched. Apache rewrites API paths through `backend/.htaccess`; the API starts from `backend/api-entry.php`. Import `backend/sql/bushcraft_tools.sql` once and make sure `backend/config/config.php` contains the same local MySQL credentials. Never commit that local config file.
+Weather uses Open-Meteo when the OpenWeather key is unset. To use OpenWeather, set `openweather.api_key` in the local config. Try `Sarajevo,BA` on the Weather page.
 
 ## Run locally
 
-Run this from the repository root after setting up MySQL and `config.php`:
+After setting up MySQL and `backend/config/config.php`, run this from the repository root:
 
 ```bash
 php -S localhost:8080 serve.php
 ```
 
-- Frontend: [localhost:8080/frontend/](http://localhost:8080/frontend/)
-- Swagger UI: [localhost:8080/backend/swagger/](http://localhost:8080/backend/swagger/)
-- Example API call: `curl http://localhost:8080/backend/tools?category_id=1`
+Open `http://localhost:8080/frontend/`. The API is available at `http://localhost:8080/backend/`, with Swagger UI at `http://localhost:8080/backend/swagger/`.
 
-This milestone is for local development. JWT authentication, protected routes with
-401/403 responses, and role-based UI are scheduled for Milestone 4.
+### Editorial sources
+
+- [Gransfors Bruk forest axes](https://www.gransforsbruk.com/en/c/shop/forest-axes)
+- [Fallkniven S1 catalog](https://fallkniven.se/wp-content/uploads/2019/12/fallkniven_2020_knivkatalog_comp.pdf)
+- [Morakniv Companion HeavyDuty](https://www.morakniv.com/en-eu/products/companion-heavyduty-c)
+- [Light My Fire FireSteel Scout](https://lightmyfire.com/products/swedish-firesteel-scout-2in1)
+- [Pathfinder tinder box](https://www.selfrelianceoutfitters.com/products/1700-brass-tinder-box)
+- [Warbonnet Superfly](https://www.warbonnetoutdoors.com/product/superfly/)
+- [Snugpak Bivvi Bag](https://snugpak.com/collections/sleeping-activity-bushcraft-survival/products/bivvi-bag-wgte)
+
 
 ## Milestone 1 deliverables
 

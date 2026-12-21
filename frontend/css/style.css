@@ -91,3 +91,35 @@ footer.app-footer {
   background: var(--bark);
   color: var(--parchment);
 }
+
+[hidden] { display: none !important; }
+
+.guide-cover {
+  padding: clamp(2rem, 6vw, 5rem);
+  margin-bottom: 1.5rem;
+  color: #fff7e2;
+  background: repeating-radial-gradient(ellipse at 90% 120%, transparent 0 25px, #ffffff15 26px 27px), #203c31;
+  border-bottom: 5px solid #ab542b;
+  border-radius: .65rem;
+}
+
+.guide-cover h1 { font: 700 clamp(2.5rem, 6vw, 4.6rem)/1 Georgia, serif; }
+.guide-cover p { margin: 1rem 0 0; font-size: 1.2rem; }
+.guide-controls { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.6rem; }
+.guide-controls label { flex: 1 1 14rem; max-width: 32rem; }
+.gear-chapter { margin-block: 1.6rem 2.4rem; }
+.gear-chapter h2 { font-family: Georgia, serif; border-bottom: 1px solid #a89a7f; padding-bottom: .55rem; }
+.gear-grid, .account-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.paper-panel { padding: clamp(1rem, 3vw, 1.7rem); background: #fffaf0; border: 1px solid #d9cbb0; border-radius: .55rem; overflow-wrap: anywhere; }
+.paper-panel h2 { font-size: 1.4rem; }
+.gear-card { border-top: 3px solid var(--forest); display: flex; flex-direction: column; align-items: flex-start; }
+.gear-card p:last-of-type { flex: 1; }
+.gear-card a, #view-root a:not(.btn) { color: #20543f; }
+.gear-meta { color: #5a5142; }
+#view-root form label { display: block; margin-bottom: .85rem; }
+.record-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding-block: .65rem; border-bottom: 1px solid #d9cbb0; }
+.record-actions { display: flex; gap: .45rem; }
+
+.navbar-bushcraft .container { gap: .5rem 1rem; }
+.app-nav .navbar-nav { flex-direction: row; flex-wrap: wrap; gap: .25rem .75rem; margin-bottom: 0 !important; }
+.app-nav .nav-link { display: inline-block; padding-inline: .35rem; }

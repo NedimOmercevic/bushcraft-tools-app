@@ -24,13 +24,19 @@ class UserDao extends BaseDao
 
     public function getByEmail(string $email): ?array
     {
+        $record = $this->findCredentials($email);
+        return $record ? $this->withoutPassword($record) : null;
+    }
+
+    public function findCredentials(string $email): ?array
+    {
         $stmt = $this->connection->prepare(
             'SELECT * FROM `users` WHERE `email` = :email'
         );
         $stmt->execute([':email' => $email]);
         $row = $stmt->fetch();
 
-        return $row === false ? null : $this->withoutPassword($row);
+        return $row === false ? null : $row;
     }
 
     public function insert(array $data): array

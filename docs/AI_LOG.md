@@ -58,3 +58,19 @@
 2. The first router set Flight's `flight.base_url` setting for matching API routes. Checking
    Flight's request class showed that the prefix is stripped based on `SCRIPT_NAME`. The
    local router now sets that value to the backend entry point before starting Flight.
+
+## Milestone 4
+
+- Codex connected SPA views to the existing FlightPHP services, implemented JWT
+  session revocation and access checks, and verified the user and admin APIs.
+- The WAMP copy used for review was a nested archive with no local DB config.
+  Milestone 4 uses a junction to the Git checkout and the existing MySQL database.
+- The first weather request from Apache failed certificate validation. PHP cURL
+  uses the Windows trust store when available and keeps TLS verification enabled.
+
+### Milestone 3 review follow-up
+
+- Codex added API authorization for the rubric's 401 and 403 cases and documented
+  JWT sign-in in Swagger.
+- Codex added keyless weather as a local demo option. A configured OpenWeather
+  key stays in the ignored environment config.

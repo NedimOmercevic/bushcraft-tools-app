@@ -19,7 +19,7 @@ return [
         'expiration' => 3600,
     ],
     'openweather' => [
-        'api_key' => 'your_openweather_api_key',
+        'api_key' => '', // Optional. Empty uses Open-Meteo.
         'base_url' => 'https://api.openweathermap.org/data/2.5',
     ],
 ];

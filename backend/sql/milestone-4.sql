@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS auth_sessions (
+  id CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  expires_at BIGINT UNSIGNED NOT NULL,
+  KEY (expires_at),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
